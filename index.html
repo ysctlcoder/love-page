@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"
+>
+
+<meta name="format-detection" content="telephone=no">
+
+<title>给 x 的七夕</title>
+
+<style>
+
+/* ==================================================
+   基础兼容
+================================================== */
+
+html,
+body{
+    width:100%;
+    height:100%;
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    background:#05030d;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    color:#fff;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        "PingFang SC",
+        "Microsoft YaHei",
+        Arial,
+        sans-serif;
+    -webkit-user-select:none;
+    user-select:none;
+}
+
+
+/* ==================================================
+   背景
+================================================== */
+
+#background{
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            #24103c 0%,
+            #100820 38%,
+            #05030d 78%,
+            #020207 100%
+        );
+    z-index:0;
+}
+
+#stars{
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+    pointer-events:none;
+}
+
+#effects{
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    z-index:20;
+    pointer-events:none;
+}
+
+
+/* ==================================================
+   场景
+================================================== */
+
+.scene{
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+
+    display:none;
+
+    z-index:10;
+
+    text-align:center;
+}
+
+.scene.active{
+    display:flex;
+}
+
+
+/* ==================================================
+   第一幕
+================================================== */
+
+#scene1{
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+.introSmall{
+    font-size:14px;
+    letter-spacing:4px;
+    color:rgba(255,255,255,.58);
+    margin-bottom:42px;
+
+    opacity:0;
+
+    animation:
+        fadeUp 1.8s .4s forwards;
+}
+
+.starButton{
+    width:24px;
+    height:24px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 0 10px #fff,
+        0 0 25px #ffb2e2,
+        0 0 60px #ff62bd,
+        0 0 110px rgba(255,70,180,.7);
+
+    animation:
+        starBreath 2s infinite;
+}
+
+.introTitle{
+    margin-top:42px;
+
+    font-size:
+        clamp(24px,6vw,42px);
+
+    font-weight:300;
+
+    letter-spacing:6px;
+
+    color:#fff;
+
+    text-shadow:
+        0 0 25px rgba(255,110,190,.5);
+
+    opacity:0;
+
+    animation:
+        fadeUp 1.8s 1s forwards;
+}
+
+.introHint{
+    margin-top:22px;
+
+    font-size:13px;
+
+    letter-spacing:3px;
+
+    color:rgba(255,255,255,.45);
+
+    opacity:0;
+
+    animation:
+        fadeUp 1.8s 1.6s forwards;
+}
+
+@keyframes starBreath{
+
+    0%{
+        transform:scale(.9);
+        opacity:.75;
+    }
+
+    50%{
+        transform:scale(1.45);
+        opacity:1;
+    }
+
+    100%{
+        transform:scale(.9);
+        opacity:.75;
+    }
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* ==================================================
+   第二幕
+================================================== */
+
+#scene2{
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+.sceneTitle{
+    position:absolute;
+
+    top:15%;
+
+    width:90%;
+
+    font-size:
+        clamp(24px,6vw,45px);
+
+    font-weight:300;
+
+    letter-spacing:5px;
+
+    line-height:1.7;
+
+    text-shadow:
+        0 0 30px rgba(255,100,190,.7);
+
+    opacity:0;
+
+    transition:
+        opacity 1.5s ease;
+}
+
+.sceneTitle.show{
+    opacity:1;
+}
+
+.heartHint{
+
+    position:absolute;
+
+    bottom:14%;
+
+    padding:14px 25px;
+
+    border:1px solid rgba(255,255,255,.28);
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.06);
+
+    color:rgba(255,255,255,.85);
+
+    font-size:13px;
+
+    letter-spacing:3px;
+
+    opacity:0;
+
+    cursor:pointer;
+
+    transition:
+        opacity 1s,
+        background .3s;
+}
+
+.heartHint.show{
+    opacity:1;
+}
+
+.heartHint:active{
+    background:rgba(255,100,190,.2);
+}
+
+
+/* ==================================================
+   第三幕
+================================================== */
+
+#scene3{
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+.letterTitle{
+
+    position:absolute;
+
+    top:13%;
+
+    width:90%;
+
+    font-size:
+        clamp(20px,5vw,35px);
+
+    font-weight:300;
+
+    letter-spacing:4px;
+
+    opacity:0;
+
+    transition:
+        opacity 1.5s ease;
+}
+
+.letterTitle.show{
+    opacity:1;
+}
+
+
+/* ==================================================
+   信封
+================================================== */
+
+.envelopeBox{
+
+    position:relative;
+
+    width:
+        min(300px,75vw);
+
+    height:
+        min(205px,52vw);
+
+    cursor:pointer;
+
+    margin-top:35px;
+}
+
+.envelopeBody{
+
+    position:absolute;
+
+    left:0;
+    bottom:0;
+
+    width:100%;
+    height:100%;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ed6bab,
+            #9d3e93
+        );
+
+    box-shadow:
+        0 20px 60px
+        rgba(255,70,180,.35);
+}
+
+.envelopePaper{
+
+    position:absolute;
+
+    left:7%;
+
+    bottom:4%;
+
+    width:86%;
+
+    height:88%;
+
+    background:#fff8fc;
+
+    color:#62204c;
+
+    border-radius:5px;
+
+    padding:25px 10px;
+
+    z-index:2;
+
+    transition:
+        transform 1s ease;
+}
+
+.envelopePaper .heart{
+    font-size:45px;
+
+    color:#ef579e;
+
+    line-height:1;
+
+    margin-bottom:12px;
+}
+
+.envelopePaper .paperWords{
+    font-size:15px;
+    line-height:2;
+}
+
+.envelopeFlap{
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:100%;
+    height:62%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ff9ed0,
+            #d953a6
+        );
+
+    z-index:3;
+
+    transition:
+        transform 1s ease;
+
+    transform-origin:top center;
+
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            50% 100%
+        );
+}
+
+/*
+   点击以后
+*/
+
+.envelopeBox.open
+.envelopeFlap{
+
+    transform:
+        rotateX(180deg);
+}
+
+.envelopeBox.open
+.envelopePaper{
+
+    transform:
+        translateY(-115px);
+}
+
+
+/* ==================================================
+   最终页面
+================================================== */
+
+#finalScene{
+
+    position:fixed;
+
+    left:0;
+    top:0;
+
+    width:100%;
+    height:100%;
+
+    z-index:30;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(37,14,57,.95),
+            rgba(3,2,10,.98)
+        );
+
+    text-align:center;
+
+    opacity:0;
+}
+
+#finalScene.show{
+    display:flex;
+
+    animation:
+        finalAppear 2.5s ease forwards;
+}
+
+@keyframes finalAppear{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+
+/* ==================================================
+   最终爱心
+================================================== */
+
+.finalHeart{
+
+    position:relative;
+
+    width:72px;
+    height:72px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4d9c,
+            #ff9ed3
+        );
+
+    transform:
+        rotate(-45deg);
+
+    box-shadow:
+        0 0 25px rgba(255,80,170,.8),
+        0 0 70px rgba(255,70,170,.5);
+
+    animation:
+        heartBeat 2s infinite;
+}
+
+.finalHeart:before,
+.finalHeart:after{
+
+    content:"";
+
+    position:absolute;
+
+    width:72px;
+    height:72px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4d9c,
+            #ff9ed3
+        );
+
+    border-radius:50%;
+}
+
+.finalHeart:before{
+    top:-36px;
+    left:0;
+}
+
+.finalHeart:after{
+    left:36px;
+    top:0;
+}
+
+@keyframes heartBeat{
+
+    0%,
+    100%{
+        transform:
+            rotate(-45deg)
+            scale(1);
+    }
+
+    50%{
+        transform:
+            rotate(-45deg)
+            scale(1.13);
+    }
+}
+
+
+/* ==================================================
+   x
+================================================== */
+
+.finalName{
+
+    margin-top:65px;
+
+    font-size:
+        clamp(50px,14vw,100px);
+
+    font-weight:300;
+
+    letter-spacing:12px;
+
+    color:#fff;
+
+    text-shadow:
+        0 0 15px #ff9bd3,
+        0 0 45px rgba(255,80,170,.65);
+
+    opacity:0;
+
+    animation:
+        finalNameIn 2s 1s forwards;
+}
+
+@keyframes finalNameIn{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(25px)
+            scale(.85);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* ==================================================
+   情话
+================================================== */
+
+.finalWords{
+
+    margin-top:25px;
+
+    width:88%;
+
+    font-size:
+        clamp(16px,4vw,23px);
+
+    font-weight:300;
+
+    line-height:2.35;
+
+    letter-spacing:2px;
+
+    color:
+        rgba(255,255,255,.82);
+
+    opacity:0;
+
+    animation:
+        wordsIn 2s 2.4s forwards;
+}
+
+@keyframes wordsIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* ==================================================
+   我在想你
+================================================== */
+
+.finalLove{
+
+    margin-top:20px;
+
+    font-size:
+        clamp(20px,5vw,30px);
+
+    font-weight:400;
+
+    letter-spacing:5px;
+
+    color:#fff;
+
+    text-shadow:
+        0 0 15px #ff8ac7,
+        0 0 45px rgba(255,80,170,.8);
+
+    opacity:0;
+
+    animation:
+        loveIn 2s 4.4s forwards;
+}
+
+@keyframes loveIn{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(15px)
+            scale(.92);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* ==================================================
+   签名
+================================================== */
+
+.signature{
+
+    margin-top:28px;
+
+    font-size:14px;
+
+    letter-spacing:5px;
+
+    color:
+        rgba(255,190,225,.62);
+
+    opacity:0;
+
+    animation:
+        signatureIn 2s 5.7s forwards;
+}
+
+@keyframes signatureIn{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* ==================================================
+   兼容：不支持 clip-path 的浏览器
+================================================== */
+
+@supports not (
+    clip-path:polygon(0 0)
+){
+
+    .envelopeFlap{
+
+        height:45%;
+
+        border-radius:
+            10px 10px 0 0;
+    }
+}
+
+
+/* ==================================================
+   小屏幕
+================================================== */
+
+@media(max-width:380px){
+
+    .introTitle{
+        font-size:22px;
+        letter-spacing:4px;
+    }
+
+    .sceneTitle{
+        font-size:22px;
+    }
+
+    .finalWords{
+        font-size:15px;
+    }
+
+    .finalLove{
+        font-size:21px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     背景
+================================================== -->
+
+<div id="background"></div>
+
+<canvas id="stars"></canvas>
+
+<canvas id="effects"></canvas>
+
+
+<!-- ==================================================
+     第一幕
+================================================== -->
+
+<section
+    id="scene1"
+    class="scene active">
+
+    <div class="introSmall">
+        七夕 · 2026
+    </div>
+
+    <div
+        id="starButton"
+        class="starButton">
+    </div>
+
+    <div class="introTitle">
+        给你准备了一点东西
+    </div>
+
+    <div class="introHint">
+        点亮这颗星，开始今晚的故事
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     第二幕
+================================================== -->
+
+<section
+    id="scene2"
+    class="scene">
+
+    <div
+        id="sceneTitle"
+        class="sceneTitle">
+
+        今晚的星星<br>
+        好像有一点不一样
+
+    </div>
+
+    <button
+        id="heartHint"
+        class="heartHint">
+
+        触碰这颗心
+    </button>
+
+</section>
+
+
+<!-- ==================================================
+     第三幕
+================================================== -->
+
+<section
+    id="scene3"
+    class="scene">
+
+    <div
+        id="letterTitle"
+        class="letterTitle">
+
+        有一封信，想给你
+
+    </div>
+
+
+    <div
+        id="envelopeBox"
+        class="envelopeBox">
+
+        <div class="envelopePaper">
+
+            <div class="heart">
+                ♥
+            </div>
+
+            <div class="paperWords">
+                七夕快乐<br>
+                给特别的你
+            </div>
+
+        </div>
+
+
+        <div class="envelopeBody"></div>
+
+        <div class="envelopeFlap"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     最终惊喜
+================================================== -->
+
+<section
+    id="finalScene">
+
+
+    <div class="finalHeart"></div>
+
+
+    <div class="finalName">
+        x
+    </div>
+
+
+    <div class="finalWords">
+
+        今晚的月亮很远，<br>
+        星星也很多。<br><br>
+        可我没有在看它们。
+
+    </div>
+
+
+    <div class="finalLove">
+        我在想你。
+    </div>
+
+
+    <div class="signature">
+        Airnnnnn
+    </div>
+
+
+</section>
+
+
+<script>
+
+/* ==================================================
+   获取元素
+================================================== */
+
+var starCanvas =
+    document.getElementById("stars");
+
+var effectCanvas =
+    document.getElementById("effects");
+
+var starCtx =
+    starCanvas.getContext("2d");
+
+var effectCtx =
+    effectCanvas.getContext("2d");
+
+
+var scene1 =
+    document.getElementById("scene1");
+
+var scene2 =
+    document.getElementById("scene2");
+
+var scene3 =
+    document.getElementById("scene3");
+
+var finalScene =
+    document.getElementById("finalScene");
+
+
+var starButton =
+    document.getElementById("starButton");
+
+var heartHint =
+    document.getElementById("heartHint");
+
+var envelopeBox =
+    document.getElementById("envelopeBox");
+
+
+/* ==================================================
+   屏幕尺寸
+================================================== */
+
+var width = 0;
+var height = 0;
+
+var pixelRatio = 1;
+
+
+function resizeCanvas(){
+
+    width =
+        window.innerWidth ||
+        document.documentElement.clientWidth;
+
+    height =
+        window.innerHeight ||
+        document.documentElement.clientHeight;
+
+
+    /*
+       微信手机不要使用太高 DPR，
+       防止低端设备内存/性能问题
+    */
+
+    pixelRatio =
+        Math.min(
+            window.devicePixelRatio || 1,
+            1.5
+        );
+
+
+    starCanvas.width =
+        width * pixelRatio;
+
+    starCanvas.height =
+        height * pixelRatio;
+
+
+    effectCanvas.width =
+        width * pixelRatio;
+
+    effectCanvas.height =
+        height * pixelRatio;
+
+
+    starCanvas.style.width =
+        width + "px";
+
+    starCanvas.style.height =
+        height + "px";
+
+
+    effectCanvas.style.width =
+        width + "px";
+
+    effectCanvas.style.height =
+        height + "px";
+
+
+    starCtx.setTransform(
+        pixelRatio,
+        0,
+        0,
+        pixelRatio,
+        0,
+        0
+    );
+
+
+    effectCtx.setTransform(
+        pixelRatio,
+        0,
+        0,
+        pixelRatio,
+        0,
+        0
+    );
+
+}
+
+
+resizeCanvas();
+
+
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
+
+
+/* ==================================================
+   星空
+================================================== */
+
+var stars = [];
+
+
+/*
+   根据设备自动调整星星数量
+*/
+
+function createStars(){
+
+    stars = [];
+
+    var amount =
+        width < 500
+        ? 130
+        : 220;
+
+
+    for(
+        var i = 0;
+        i < amount;
+        i++
+    ){
+
+        stars.push({
+
+            x:
+                Math.random() * width,
+
+            y:
+                Math.random() * height,
+
+            radius:
+                Math.random() * 1.3 + .2,
+
+            alpha:
+                Math.random(),
+
+            speed:
+                Math.random() * .025 + .008,
+
+            phase:
+                Math.random() * 6.28
+
+        });
+
+    }
+
+}
+
+
+createStars();
+
+
+function drawStars(){
+
+    starCtx.clearRect(
+        0,
+        0,
+        width,
+        height
+    );
+
+
+    for(
+        var i = 0;
+        i < stars.length;
+        i++
+    ){
+
+        var s = stars[i];
+
+
+        s.phase += s.speed;
+
+
+        var alpha =
+            .25 +
+            (
+                Math.sin(s.phase) + 1
+            ) * .25;
+
+
+        starCtx.beginPath();
+
+
+        starCtx.arc(
+            s.x,
+            s.y,
+            s.radius,
+            0,
+            Math.PI * 2
+        );
+
+
+        starCtx.fillStyle =
+            "rgba(255,255,255," +
+            alpha +
+            ")";
+
+
+        starCtx.fill();
+
+    }
+
+}
+
+
+/* ==================================================
+   粒子系统
+================================================== */
+
+var particles = [];
+
+
+/*
+   兼容版粒子爆炸
+*/
+
+function createBurst(
+    x,
+    y,
+    amount
+){
+
+    /*
+       手机降低数量
+    */
+
+    if(width < 500){
+
+        amount =
+            Math.min(
+                amount,
+                100
+            );
+
+    }
+
+
+    for(
+        var i = 0;
+        i < amount;
+        i++
+    ){
+
+        var angle =
+            Math.random() *
+            Math.PI *
+            2;
+
+
+        var speed =
+            Math.random() * 6 + 1.5;
+
+
+        particles.push({
+
+            x:x,
+
+            y:y,
+
+            vx:
+                Math.cos(angle) *
+                speed,
+
+            vy:
+                Math.sin(angle) *
+                speed,
+
+            life:1,
+
+            size:
+                Math.random() * 2.5 + .8,
+
+            gravity:
+                .025 +
+                Math.random() * .04,
+
+            type:
+                Math.random() > .5
+                ? 0
+                : 1
+
+        });
+
+    }
+
+}
+
+
+/* ==================================================
+   绘制粒子
+================================================== */
+
+function drawParticles(){
+
+    effectCtx.clearRect(
+        0,
+        0,
+        width,
+        height
+    );
+
+
+    for(
+        var i = particles.length - 1;
+        i >= 0;
+        i--
+    ){
+
+        var p = particles[i];
+
+
+        p.x += p.vx;
+
+        p.y += p.vy;
+
+
+        p.vx *= .985;
+
+        p.vy *= .985;
+
+        p.vy += p.gravity;
+
+
+        p.life -= .014;
+
+
+        if(p.life <= 0){
+
+            particles.splice(
+                i,
+                1
+            );
+
+            continue;
+
+        }
+
+
+        effectCtx.globalAlpha =
+            p.life;
+
+
+        effectCtx.beginPath();
+
+
+        effectCtx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI * 2
+        );
+
+
+        if(p.type === 0){
+
+            effectCtx.fillStyle =
+                "#ff77bc";
+
+        }else{
+
+            effectCtx.fillStyle =
+                "#e1b4ff";
+
+        }
+
+
+        effectCtx.fill();
+
+    }
+
+
+    effectCtx.globalAlpha = 1;
+
+}
+
+
+/* ==================================================
+   爱心粒子
+================================================== */
+
+var heartParticles = [];
+
+var heartStarted = false;
+
+
+function createHeart(){
+
+    heartParticles = [];
+
+
+    /*
+       使用经典心形参数方程
+    */
+
+    for(
+        var t = 0;
+        t < Math.PI * 2;
+        t += .035
+    ){
+
+        var hx =
+            16 *
+            Math.pow(
+                Math.sin(t),
+                3
+            );
+
+
+        var hy =
+            -(
+                13 * Math.cos(t)
+                -
+                5 * Math.cos(2*t)
+                -
+                2 * Math.cos(3*t)
+                -
+                Math.cos(4*t)
+            );
+
+
+        heartParticles.push({
+
+            x:
+                Math.random() * width,
+
+            y:
+                Math.random() * height,
+
+            tx:
+                width / 2 +
+                hx *
+                Math.min(width,height) /
+                34,
+
+            ty:
+                height / 2 +
+                hy *
+                Math.min(width,height) /
+                34,
+
+            progress:0
+
+        });
+
+    }
+
+}
+
+
+function animateHeart(){
+
+    if(!heartStarted){
+
+        return;
+
+    }
+
+
+    for(
+        var i = 0;
+        i < heartParticles.length;
+        i++
+    ){
+
+        var p =
+            heartParticles[i];
+
+
+        p.progress += .012;
+
+
+        if(p.progress > 1){
+
+            p.progress = 1;
+
+        }
+
+
+        var ease =
+            1 -
+            Math.pow(
+                1 - p.progress,
+                3
+            );
+
+
+        p.x +=
+            (
+                p.tx -
+                p.x
+            ) *
+            ease *
+            .07;
+
+
+        p.y +=
+            (
+                p.ty -
+                p.y
+            ) *
+            ease *
+            .07;
+
+
+        effectCtx.beginPath();
+
+
+        effectCtx.arc(
+            p.x,
+            p.y,
+            1.7,
+            0,
+            Math.PI * 2
+        );
+
+
+        effectCtx.fillStyle =
+            "rgba(255,105,190,.9)";
+
+
+        effectCtx.shadowBlur = 8;
+
+        effectCtx.shadowColor =
+            "#ff5fb4";
+
+
+        effectCtx.fill();
+
+    }
+
+
+    effectCtx.shadowBlur = 0;
+
+}
+
+
+/* ==================================================
+   流星
+================================================== */
+
+var meteors = [];
+
+
+function createMeteor(){
+
+    meteors.push({
+
+        x:
+            Math.random() *
+            width *
+            1.2,
+
+        y:
+            -30,
+
+        vx:
+            -5 -
+            Math.random() * 3,
+
+        vy:
+            5 +
+            Math.random() * 3,
+
+        life:1
+
+    });
+
+}
+
+
+function drawMeteors(){
+
+    /*
+       不要太密
+    */
+
+    if(
+        Math.random() < .018
+    ){
+
+        createMeteor();
+
+    }
+
+
+    for(
+        var i = meteors.length - 1;
+        i >= 0;
+        i--
+    ){
+
+        var m =
+            meteors[i];
+
+
+        effectCtx.beginPath();
+
+
+        effectCtx.moveTo(
+            m.x,
+            m.y
+        );
+
+
+        effectCtx.lineTo(
+            m.x - m.vx * 7,
+            m.y - m.vy * 7
+        );
+
+
+        effectCtx.strokeStyle =
+            "rgba(255,190,230,.7)";
+
+
+        effectCtx.lineWidth = 1.5;
+
+
+        effectCtx.stroke();
+
+
+        m.x += m.vx;
+
+        m.y += m.vy;
+
+        m.life -= .015;
+
+
+        if(
+            m.y > height ||
+            m.x < -100 ||
+            m.life <= 0
+        ){
+
+            meteors.splice(
+                i,
+                1
+            );
+
+        }
+
+    }
+
+}
+
+
+/* ==================================================
+   主动画
+================================================== */
+
+function animationLoop(){
+
+    drawStars();
+
+    drawMeteors();
+
+    drawParticles();
+
+    animateHeart();
+
+
+    window.requestAnimationFrame(
+        animationLoop
+    );
+
+}
+
+
+animationLoop();
+
+
+/* ==================================================
+   场景切换
+================================================== */
+
+function showScene(scene){
+
+    scene1.className =
+        "scene";
+
+    scene2.className =
+        "scene";
+
+    scene3.className =
+        "scene";
+
+    scene.className =
+        "scene active";
+
+}
+
+
+/* ==================================================
+   第一幕
+================================================== */
+
+starButton.addEventListener(
+    "click",
+    function(){
+
+        var rect =
+            starButton.getBoundingClientRect();
+
+
+        createBurst(
+            rect.left + rect.width / 2,
+            rect.top + rect.height / 2,
+            180
+        );
+
+
+        /*
+           先爆炸，再进入下一幕
+        */
+
+        setTimeout(
+            function(){
+
+                showScene(
+                    scene2
+                );
+
+
+                setTimeout(
+                    function(){
+
+                        document
+                            .getElementById(
+                                "sceneTitle"
+                            )
+                            .className =
+                            "sceneTitle show";
+
+                    },
+                    400
+                );
+
+
+                setTimeout(
+                    function(){
+
+                        heartHint
+                            .className =
+                            "heartHint show";
+
+                    },
+                    1800
+                );
+
+
+                /*
+                   开始形成爱心
+                */
+
+                createHeart();
+
+                heartStarted = true;
+
+            },
+            600
+        );
+
+    }
+);
+
+
+/* ==================================================
+   第二幕
+================================================== */
+
+heartHint.addEventListener(
+    "click",
+    function(){
+
+        createBurst(
+            width / 2,
+            height / 2,
+            220
+        );
+
+
+        heartStarted = false;
+
+
+        setTimeout(
+            function(){
+
+                showScene(
+                    scene3
+                );
+
+
+                setTimeout(
+                    function(){
+
+                        document
+                            .getElementById(
+                                "letterTitle"
+                            )
+                            .className =
+                            "letterTitle show";
+
+                    },
+                    500
+                );
+
+            },
+            800
+        );
+
+    }
+);
+
+
+/* ==================================================
+   信封
+================================================== */
+
+envelopeBox.addEventListener(
+    "click",
+    function(){
+
+        /*
+           防止连续点击
+        */
+
+        if(
+            envelopeBox.className
+            .indexOf("open") !== -1
+        ){
+
+            return;
+
+        }
+
+
+        envelopeBox.className =
+            "envelopeBox open";
+
+
+        createBurst(
+            width / 2,
+            height * .55,
+            250
+        );
+
+
+        /*
+           2秒后进入最终惊喜
+        */
+
+        setTimeout(
+            function(){
+
+                finalScene.className =
+                    "show";
+
+
+                /*
+                   第一轮烟花
+                */
+
+                startFireworks();
+
+            },
+            2200
+        );
+
+    }
+);
+
+
+/* ==================================================
+   烟花
+================================================== */
+
+var fireworksCount = 0;
+
+
+function startFireworks(){
+
+    fireworksCount = 0;
+
+
+    var timer =
+        setInterval(
+            function(){
+
+                createBurst(
+                    width *
+                    (
+                        .15 +
+                        Math.random() *
+                        .7
+                    ),
+
+                    height *
+                    (
+                        .12 +
+                        Math.random() *
+                        .5
+                    ),
+
+                    width < 500
+                    ? 80
+                    : 130
+                );
+
+
+                fireworksCount++;
+
+
+                if(
+                    fireworksCount >= 12
+                ){
+
+                    clearInterval(
+                        timer
+                    );
+
+                }
+
+            },
+            400
+        );
+
+}
+
+
+/* ==================================================
+   点击屏幕也产生一点小星光
+================================================== */
+
+document.addEventListener(
+    "click",
+    function(e){
+
+        /*
+           最终页面不要到处产生粒子
+        */
+
+        if(
+            finalScene.className === "show"
+        ){
+
+            return;
+
+        }
+
+
+        /*
+           点击按钮之外的地方，
+           只产生很少的粒子
+        */
+
+        if(
+            Math.random() < .25
+        ){
+
+            createBurst(
+                e.clientX,
+                e.clientY,
+                5
+            );
+
+        }
+
+    }
+);
+
+
+/* ==================================================
+   触摸兼容
+================================================== */
+
+document.addEventListener(
+    "touchstart",
+    function(e){
+
+        if(!e.touches || !e.touches[0]){
+
+            return;
+
+        }
+
+
+        /*
+           只增加少量触摸星光
+        */
+
+        if(
+            Math.random() < .35
+        ){
+
+            createBurst(
+                e.touches[0].clientX,
+                e.touches[0].clientY,
+                4
+            );
+
+        }
+
+    },
+    {
+        passive:true
+    }
+);
+
+
+/* ==================================================
+   防止微信下拉刷新/页面滑动
+================================================== */
+
+document.addEventListener(
+    "touchmove",
+    function(e){
+
+        e.preventDefault();
+
+    },
+    {
+        passive:false
+    }
+);
+
+
+/* ==================================================
+   页面进入时重新初始化
+================================================== */
+
+window.addEventListener(
+    "orientationchange",
+    function(){
+
+        setTimeout(
+            function(){
+
+                resizeCanvas();
+
+                createStars();
+
+            },
+            300
+        );
+
+    }
+);
+
+</script>
+
+</body>
+</html>
